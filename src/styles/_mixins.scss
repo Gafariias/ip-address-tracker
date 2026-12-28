@@ -1,0 +1,10 @@
+@use 'variables' as *;
+
+// Mobile-first: o estilo base é o mobile
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// TODO: foco visível
