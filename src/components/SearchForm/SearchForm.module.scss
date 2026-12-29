@@ -1,0 +1,59 @@
+@use '@/styles/mixins' as m;
+
+.form {
+    display: flex;
+    flex-direction: row;
+    width: 95%;
+    height: 2.5rem;
+    box-shadow: 0px 1px 0px 2px rgb(0 0 0 / 20%);
+    border-radius: .5rem;
+}
+
+.input {
+    width: 100%;
+    padding: .5rem;
+    outline: none;
+    border: none;
+    border-radius: .5rem 0 0 .5rem;
+
+    &:focus-visible {
+        @include m.focus-ring
+    }
+}
+
+.label {
+    @include m.sr-only;
+}
+
+.button {
+    transition: background-color 200ms ease-in;
+    cursor: pointer;
+    width: 3rem;
+
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--button);
+    border-radius: 0 .5rem .5rem 0;
+    outline: none;
+    border: none;
+
+    &:focus-visible {
+        @include m.focus-ring
+    }
+
+    &:hover {
+        background-color: var(--background);
+
+        & svg {
+            stroke: var(--button);
+        }
+    }
+    
+    & svg {
+        transition: stroke 200ms ease-out;
+        stroke: var(--text-on-dark);
+    }
+}
